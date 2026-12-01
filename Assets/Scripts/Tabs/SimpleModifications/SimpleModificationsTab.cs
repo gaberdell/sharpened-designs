@@ -16,6 +16,7 @@ namespace Sharp
         private GameObject game_object => selected_object switch 
         { 
             GameObject go => go,
+            Transform transform => transform.gameObject,
             _ => null
         };
 
