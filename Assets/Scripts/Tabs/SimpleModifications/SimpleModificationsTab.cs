@@ -3,12 +3,11 @@ using UnityEngine.UIElements;
 
 namespace Sharp
 {
+    /// <summary>
+    /// Implementation of the Simple Modifications Tab. Handles functions that can be applied to objects
+    /// that are selected in the Hierarchy tab.
+    /// </summary>
     public class SimpleModificationsTab : ObjectSpecificTab
-
-        /// <summary>
-        /// Implementation of the Simple Modifications Tab. Handles functions that can be applied to objects
-        /// that are selected in the Hierarchy tab.
-        /// </summary>
     {
         private Toggle toggle_object;
         private Vector3Field transform_position;
@@ -27,7 +26,7 @@ namespace Sharp
             transform_rotation = root_ui_element.Q<Vector3Field>("transform-rotation");
             transform_scale = root_ui_element.Q<Vector3Field>("transform-scale");
 
-            toggle_object.RegisterValueChangedCallback(ToggleObjectFunctionality);
+            toggle_object.RegisterValueChangedCallback(ToggleObject);
             transform_position.RegisterValueChangedCallback(UpdateObjectPosition);
             transform_rotation.RegisterValueChangedCallback(UpdateObjectRotation);
             transform_scale.RegisterValueChangedCallback(UpdateObjectScale);
@@ -66,7 +65,7 @@ namespace Sharp
         /// Simple Modifications tab, allowing you to enable/disable GameObjects. (and maybe components soon)
         /// </summary>
         /// <param name="evt">Event for when the Toggle toggle_object changes values.</param>
-        private void ToggleObjectFunctionality(ChangeEvent<bool> evt)
+        private void ToggleObject(ChangeEvent<bool> evt)
         {
             if (game_object == null)
                 return;
