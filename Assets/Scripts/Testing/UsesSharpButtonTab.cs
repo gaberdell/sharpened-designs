@@ -9,7 +9,8 @@ namespace Sharp.Testing
     public class UsesSharpButtonTab : MonoBehaviour
     {
         [SharpButton]
-        public void TestMessage() {
+        public void TestMessage() 
+        {
             Debug.Log("Print Message!");
         }
     }

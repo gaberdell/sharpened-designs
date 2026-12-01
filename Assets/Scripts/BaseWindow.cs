@@ -13,6 +13,7 @@ namespace Sharp
         [Header("UXML References")]
         [SerializeField] private VisualTreeAsset _window_uxml;
         [SerializeField] private VisualTreeAsset _tab_uxml;
+        [SerializeField] private Vector2 _initial_position;
 
         /// <summary>
         /// The UIDocument component attached to this instance.
@@ -36,6 +37,7 @@ namespace Sharp
             ui_document.rootVisualElement.Add(window_ui_element);
 
             window_ui_element.AddManipulator(new WindowDragManipulator());
+            window_ui_element.style.translate = _initial_position;
 
             var window_tab_view = window_ui_element.Q<TabView>();
 

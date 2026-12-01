@@ -119,6 +119,50 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &85067594
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 85067596}
+  - component: {fileID: 85067595}
+  m_Layer: 0
+  m_Name: Button Haver
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &85067595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85067594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a3f0013ef86fa43b784937898b59a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Sharp.Testing.UsesSharpButtonTab
+--- !u!4 &85067596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85067594}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -15.28533, y: -3.66748, z: 17.19979}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &226891511
 GameObject:
   m_ObjectHideFlags: 0
@@ -290,6 +334,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sharp.BaseWindow
   _window_uxml: {fileID: 9197481963319205126, guid: 5655a520bb621e8469a6c3f8efec2319, type: 3}
   _tab_uxml: {fileID: 9197481963319205126, guid: e2c5095f820574e428e1344c165bb6fc, type: 3}
+  _initial_position: {x: 0, y: 0}
 --- !u!114 &466106027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -330,7 +375,6 @@ Transform:
   - {fileID: 1242218788}
   - {fileID: 2050210661}
   - {fileID: 1882207860}
-  - {fileID: 1828711279}
   - {fileID: 256301272}
   m_Father: {fileID: 226891513}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -951,6 +995,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1661578524}
+  - {fileID: 1286999051}
+  - {fileID: 1828711279}
   m_Father: {fileID: 226891513}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1067731926
@@ -967,6 +1013,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sharp.BaseWindow
   _window_uxml: {fileID: 9197481963319205126, guid: 5655a520bb621e8469a6c3f8efec2319, type: 3}
   _tab_uxml: {fileID: 9197481963319205126, guid: e2c5095f820574e428e1344c165bb6fc, type: 3}
+  _initial_position: {x: 400, y: 0}
 --- !u!114 &1067731927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1021,6 +1068,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sharp.Checkpoint
   _label: Checkpoint 1
   _description: The test checkpoint
+  XKJASD: 010000000200000003000000040000000500000006000000070000000700000008000000090000000c00000002000000240000000500000005000000
 --- !u!4 &1163473663
 Transform:
   m_ObjectHideFlags: 0
@@ -1082,6 +1130,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sharp.Testing.GenericValueTestTab
   _content_uxml: {fileID: 9197481963319205126, guid: 7076217966c25bf4781eb25044eefc0c, type: 3}
   _title: Generic Value Test
+--- !u!1 &1286999050
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1286999051}
+  - component: {fileID: 1286999052}
+  m_Layer: 0
+  m_Name: Buttons
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1286999051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1286999050}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1067731925}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1286999052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1286999050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94493ac17e3bad84083ebb40b358f5f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Sharp.Tabs.ObjectButton.ObjectButtonTab
+  _content_uxml: {fileID: 9197481963319205126, guid: d86fd2686a29f074f9c8313337d81b8d, type: 3}
+  _title: Buttons
 --- !u!1 &1457176847
 GameObject:
   m_ObjectHideFlags: 0
@@ -1113,6 +1207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sharp.Checkpoint
   _label: Checkpoint 2
   _description: The test checkpoint pt 2 eletric boogaloo
+  XKJASD: 010000000200000003000000040000000500000006000000070000000700000008000000090000000c00000002000000240000000500000005000000
 --- !u!4 &1457176849
 Transform:
   m_ObjectHideFlags: 0
@@ -1199,12 +1294,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1828711278}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 466106028}
+  m_Father: {fileID: 1067731925}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1828711280
 MonoBehaviour:
@@ -1369,4 +1464,5 @@ SceneRoots:
   - {fileID: 745452436}
   - {fileID: 1163473663}
   - {fileID: 1457176849}
+  - {fileID: 85067596}
   - {fileID: 226891513}

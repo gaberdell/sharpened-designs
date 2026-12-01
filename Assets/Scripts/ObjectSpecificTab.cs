@@ -19,7 +19,7 @@ namespace Sharp
         /// Helper property to get the currently selected object. Will return null if there
         /// is no current selection
         /// </summary>
-        protected UnityEngine.Object selected_object => _hierarchy.selected_object;
+        protected UnityEngine.Object selected_object => _hierarchy?.selected_object;
 
         /// <summary>
         /// Called when the hierarchy selection changes
