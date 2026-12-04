@@ -8,6 +8,9 @@ using UnityEngine.UIElements;
 
 namespace Sharp.Tabs.Variables
 {
+    /// <summary>
+    /// Tab to display all of the variables which a component defines.
+    /// </summary>
     public class ObjectVariablesTab : ObjectSpecificTab
     {
         /// <summary>

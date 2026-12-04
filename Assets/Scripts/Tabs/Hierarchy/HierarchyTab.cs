@@ -66,18 +66,39 @@ namespace Sharp.Tabs.Hierarchy
         }
 
         /// <summary>
-        /// Build the tree representation of the entire hierarchy
+        /// Build the tree representation of the entire hierarchy for one specific scene
         /// </summary>
-        private void BuildSceneTree() 
+        private void BuildSceneTree(Scene scene)
         {
-            _tree_data.Clear();
-
-            var current_scene = SceneManager.GetActiveScene();
-            foreach (var root in current_scene.GetRootGameObjects()) 
+            foreach (var root in scene.GetRootGameObjects())
             {
                 var root_tree = BuildTreeForObject(root);
                 _tree_data.Add(new(root.GetHashCode(), root, root_tree));
             }
+        }
+
+        /// <summary>
+        /// Build the tree representation of the entire hierarchy
+        /// </summary>
+        private void BuildTree() 
+        {
+            _tree_data.Clear();
+
+            for(var scene_index = 0; scene_index < SceneManager.sceneCount; scene_index++)
+            {
+                var scene = SceneManager.GetSceneAt(scene_index);
+                if (!scene.isLoaded)
+                {
+                    continue;
+                }
+
+                BuildSceneTree(scene);
+            }
+
+            // Tab instances are guaranteed to be in the special 'Dont Destroy On Load' scene
+            // which is omitted from the SceneManager's scene list, so we need to explicitly
+            // build the scene tree of the scene that contains this object.
+            BuildSceneTree(gameObject.scene);
 
             _hierarchy_tree.SetRootItems(_tree_data);
             _hierarchy_tree.RefreshItems();
@@ -91,7 +112,7 @@ namespace Sharp.Tabs.Hierarchy
             _refresh_button = root_ui_element.Q<Button>("RefreshSceneHierarchy");
 
             _auto_update_toggle.RegisterCallback<ChangeEvent<bool>>((evt) => { should_auto_update = evt.newValue; });
-            _refresh_button.RegisterCallback<ClickEvent>((evt) => { BuildSceneTree(); });
+            _refresh_button.RegisterCallback<ClickEvent>((evt) => { BuildTree(); });
 
             _hierarchy_tree.makeItem = () => new HierarchyComponent();
             _hierarchy_tree.bindItem = (e, i) =>
@@ -126,7 +147,7 @@ namespace Sharp.Tabs.Hierarchy
                 }
             };
 
-            BuildSceneTree();
+            BuildTree();
         }
 
         private void Update() 
@@ -134,7 +155,7 @@ namespace Sharp.Tabs.Hierarchy
             // Since this is quite laggy, only do it if the user wants it //
             if (should_auto_update) 
             {
-                BuildSceneTree();
+                BuildTree();
             }
         }
     }

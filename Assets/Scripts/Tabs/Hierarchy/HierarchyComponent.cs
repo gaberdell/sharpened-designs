@@ -10,7 +10,7 @@ namespace Sharp.Tabs.Hierarchy
 
         public HierarchyComponent() 
         { 
-            var template = Resources.Load<VisualTreeAsset>("HierarchyComponent");
+            var template = Resources.Load<VisualTreeAsset>("[[Sharp Debugger]] HierarchyComponent");
             template.CloneTree(this);
 
             label = this.Q<Label>();

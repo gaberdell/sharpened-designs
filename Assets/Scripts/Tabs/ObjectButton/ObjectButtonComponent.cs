@@ -11,7 +11,7 @@ namespace Sharp.Tabs.ObjectButton
 
         public ObjectButtonComponent() 
         { 
-            var template = Resources.Load<VisualTreeAsset>("ObjectButtonComponent");
+            var template = Resources.Load<VisualTreeAsset>("[[Sharp Debugger]] ObjectButtonComponent");
             template.CloneTree(this);
 
             label = this.Q<Label>();

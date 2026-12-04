@@ -5,6 +5,10 @@ using UnityEngine.UIElements;
 
 namespace Sharp.Tabs.Example
 {
+    /// <summary>
+    /// Example tab implementation.
+    /// Use as a jumping off point if implementing a new tab.
+    /// </summary>
     public class ExampleTab : AbstractTab
     {
         public int number;

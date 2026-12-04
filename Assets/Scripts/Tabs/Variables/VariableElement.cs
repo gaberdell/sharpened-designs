@@ -4,6 +4,9 @@ using UnityEngine.UIElements;
 
 namespace Sharp.Tabs.Variables
 {
+    /// <summary>
+    /// Widget to display the contents of a single variable declared by a component.
+    /// </summary>
     [UxmlElement]
     public partial class VariableElement : VisualElement
     {
@@ -45,7 +48,7 @@ namespace Sharp.Tabs.Variables
 
         public VariableElement()
         {
-            var template = Resources.Load<VisualTreeAsset>("VariableElement");
+            var template = Resources.Load<VisualTreeAsset>("[[Sharp Debugger]] VariableElement");
             template.CloneTree(this);
 
             label = this.Q<Label>();

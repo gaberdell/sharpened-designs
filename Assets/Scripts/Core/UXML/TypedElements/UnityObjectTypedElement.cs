@@ -1,12 +1,21 @@
 using System;
 using System.Text;
+using UnityEditor.MemoryProfiler;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Sharp.Core.UXML.TypedElements
 {
+    /// <summary>
+    /// Typed element used to represent <see cref="UnityEngine.Object"/>-typed values.
+    /// Wraps around a custom visual element hierarchy, defined to contain a <see cref="TextField"/>
+    /// labeled 'UObject-Name'.
+    /// </summary>
     public class UnityObjectTypedElement : AbstractTypedElement
     {
+        /// <summary>
+        /// The text field which will display the object name.
+        /// </summary>
         private readonly TextField _name_field;
 
         public UnityObjectTypedElement(VisualElement visual_element)
@@ -15,6 +24,10 @@ namespace Sharp.Core.UXML.TypedElements
             _name_field = visual_element.Q<TextField>("UObject-Name");
         }
 
+        /// <summary>
+        /// Helper function to convert a game object to a readable name.
+        /// Will be displayed directly to the user.
+        /// </summary>
         private static string GameObjectToString(GameObject game_object)
         {
             var result = new StringBuilder();
@@ -43,6 +56,7 @@ namespace Sharp.Core.UXML.TypedElements
         {
             var text_value = "null";
 
+            // Depending on the type of the data, make a meaningful name //
             if (value is GameObject game_object && game_object)
             {
                 text_value = GameObjectToString(game_object);

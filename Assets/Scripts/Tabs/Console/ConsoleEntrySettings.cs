@@ -3,6 +3,10 @@ using UnityEngine.UIElements;
 
 namespace Sharp.Tabs.Console
 {
+    /// <summary>
+    /// Wrapper around common data used by the console window
+    /// which must be set from the inspector.
+    /// </summary>
     [CreateAssetMenu(menuName = "Sharp Debugger/Console Entry Settings")]
     public class ConsoleEntrySettings : ScriptableObject
     {

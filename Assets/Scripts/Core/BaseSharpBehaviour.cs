@@ -2,31 +2,26 @@ using UnityEngine;
 
 namespace Sharp.Core
 {
+    /// <summary>
+    /// Base class for all behaviours used in this codebase.
+    /// Used to make it more obvious that base functions must be
+    /// invoked for overridable unity events.
+    /// </summary>
     public class BaseSharpBehaviour : MonoBehaviour
     {
         protected virtual void Awake()
-        {
-            // Implement common base behaviour here //
-        }
+        { }
 
         protected virtual void Start()
-        {
-            // Implement common base behaviour here //
-        }
+        { }
 
         protected virtual void OnEnable()
-        {
-            // Implement common base behaviour here //
-        }
+        { }
 
         protected virtual void OnDisable()
-        {
-            // Implement common base behaviour here //
-        }
+        { }
 
         protected virtual void OnDestroy()
-        {
-            // Implement common base behaviour here //
-        }
+        { }
     }
 }

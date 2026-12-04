@@ -1,5 +1,6 @@
 using Sharp.Core.UXML.TypedElements;
 using System;
+using Unity.Properties;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -19,17 +20,38 @@ namespace Sharp.Core.UXML
     [UxmlElement]
     public partial class GenericValueVisualElement : VisualElement
     {
-
+        /// <summary>
+        /// Widget used to display a warning if a type cannot currently be
+        /// displayed by this widget.
+        /// </summary>
         private readonly VisualElement _unsupported;
+        /// <summary>
+        /// List of all typed elements which comprise this generic value element.
+        /// Order determines which typed elements are queried first.
+        /// </summary>
         private readonly AbstractTypedElement[] _contained_typed_elements;
 
         public TypedElement typed_element { get; }
+        private Type _value_type;
+
+        /// <summary>
+        /// Property to get a nice name of the type expected.
+        /// </summary>
+        private string _type_name => _value_type?.Name ?? "null";
+
+        /// <summary>
+        /// Display text for the 'unsupported' label.
+        /// </summary>
+        [CreateProperty]
+        private string _unsupported_label => $"Cannot view value of unsupported type {_type_name}";
 
         public GenericValueVisualElement()
         {
-            var template = Resources.Load<VisualTreeAsset>("GenericValue");
+            var template = Resources.Load<VisualTreeAsset>("[[Sharp Debugger]] GenericValue");
             template.CloneTree(this);
 
+            // Populate the list of typed elements from the structure defined in the
+            // hand-authored template loaded above.
             _unsupported = this.Q("Unsupported");
             _contained_typed_elements = new AbstractTypedElement[]
             {
@@ -52,6 +74,7 @@ namespace Sharp.Core.UXML
             };
 
             typed_element = new TypedElement(this);
+            _unsupported.dataSource = this;
         }
 
         public void SetValue(object value, Type expected_value_type)
@@ -61,6 +84,7 @@ namespace Sharp.Core.UXML
                 expected_value_type = value.GetType();
             }
 
+            _value_type = expected_value_type;
             typed_element.TrySetValue(value, expected_value_type);
         }
 

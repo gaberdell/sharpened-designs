@@ -20,6 +20,10 @@
         <ui:Vector2IntField label="" name="Vector2Int" enabled="false" class="force-row hidden-by-default"/>
         <ui:Vector3IntField label="" name="Vector3Int" enabled="false" class="force-row hidden-by-default"/>
         <ui:ListView enabled="false" name="List" allow-add="false" allow-remove="false" show-bound-collection-size="true" virtualization-method="DynamicHeight" class="hidden-by-default"/>
-        <ui:Label text="Viewing a value of this type is not supported." name="Unsupported" class="hidden-by-default"/>
+        <ui:Label text="" name="Unsupported" class="hidden-by-default">
+            <Bindings>
+                <ui:DataBinding property="text" data-source-path="_unsupported_label" data-source-type="Sharp.Core.UXML.GenericValueVisualElement, Assembly-CSharp" binding-mode="ToTarget"/>
+            </Bindings>
+        </ui:Label>
     </ui:VisualElement>
 </ui:UXML>

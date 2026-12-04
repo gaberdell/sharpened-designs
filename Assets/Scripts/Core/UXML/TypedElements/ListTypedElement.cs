@@ -5,8 +5,15 @@ using UnityEngine.UIElements;
 
 namespace Sharp.Core.UXML.TypedElements
 {
+    /// <summary>
+    /// Typed element used to represent list-typed values.
+    /// Wraps around a <see cref="ListView"/> of <see cref="GenericValueVisualElement"/>.
+    /// </summary>
     public class ListTypedElement : AbstractTypedElement
     {
+        /// <summary>
+        /// Strongly typed wrapper around <see cref="AbstractTypedElement.visual_element"/>.
+        /// </summary>
         public new ListView visual_element => base.visual_element as ListView;
 
         /// <summary>

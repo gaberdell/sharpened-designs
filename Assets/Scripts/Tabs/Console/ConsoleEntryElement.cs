@@ -16,7 +16,7 @@ namespace Sharp.Tabs.Console
 
         public ConsoleEntryElement()
         {
-            var template = Resources.Load<VisualTreeAsset>("ConsoleEntry");
+            var template = Resources.Load<VisualTreeAsset>("[[Sharp Debugger]] ConsoleEntry");
             template.CloneTree(this);
 
             // TODO: helper extension method to assert non-null here to catch errors in the uxml early //
