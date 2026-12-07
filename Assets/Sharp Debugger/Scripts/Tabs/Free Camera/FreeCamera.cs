@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -28,19 +29,29 @@ namespace Sharp
 
         private void Awake()
         {
-            if (Camera.main == null)
-                return;
-
-            if (main_camera == null)
-                main_camera = Camera.main;
-
             _freecamera = GetComponent<Camera>();
+        }
+
+        /// <summary>
+        /// Attempt to bind to the currently active 'main' camera.
+        /// Called before toggling the free camera, since we cannot guarantee that the main
+        /// camera is the same from boot to the moment the free camera is toggled.
+        /// </summary>
+        /// <returns>True if binding was successful. False if the main camera could not be found.</returns>
+        private bool TryFindCamera()
+        {
+            if (Camera.main == null)
+                return false;
+
+            main_camera = Camera.main;
 
             // In the future, these are going to be parameters changable in the settings menu.
             _freecamera.fieldOfView = main_camera.fieldOfView;
             _freecamera.nearClipPlane = main_camera.nearClipPlane;
             _freecamera.farClipPlane = main_camera.farClipPlane;
             _freecamera.enabled = false;
+
+            return true;
         }
 
         // Working on moving this to the Input Action Asset
@@ -53,10 +64,10 @@ namespace Sharp
                 return;
 
             if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
-                {
-                    TogglePause();
-                    return;
-                }
+            {
+                TogglePause();
+                return;
+            }
 
             if (_paused_cam)
                 return;
@@ -82,6 +93,14 @@ namespace Sharp
 
         public void ToggleFreecam()
         {
+            if (!_camera_enabled)
+            {
+                if (!TryFindCamera())
+                {
+                    throw new InvalidOperationException("Could not find a main camera to replace with the free camera!");
+                }
+            }
+
             SetFreeCameraEnabled(!_camera_enabled);
         }
 

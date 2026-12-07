@@ -12,6 +12,11 @@ namespace Sharp.Tabs.Console
     /// </summary>
     public class ConsoleTab : AbstractTab
     {
+        /// <summary>
+        /// The maximum number of log entries to display before discarding old entries.
+        /// </summary>
+        public const int MaxEntries = 2000;
+
         [Header("Console Settings")]
         [SerializeField] private ConsoleEntrySettings entry_settings;
 
@@ -29,12 +34,14 @@ namespace Sharp.Tabs.Console
         private ListView _entries;
         /// <summary>
         /// The list of all log events that have occured with this window open.
-        /// 
-        /// TODO: Set some cap on this list's length, after which we treat it as an LRU cache,
-        /// evicting old events so that we don't balloon our memory usage, particularly in large scale games.
         /// </summary>
         private readonly List<LogEvent> _log_events = new();
         private readonly List<LogEvent> _displayed_events = new();
+        /// <summary>
+        /// Flag to indicate that a refresh is needed; caused by a new log coming in or by the filter settings
+        /// being changed.
+        /// </summary>
+        private bool _needs_refresh = false;
 
         private bool IsShowingLogType(LogType log_type)
         {
@@ -47,7 +54,7 @@ namespace Sharp.Tabs.Console
             };
         }
 
-        private void RecomputeDisplayedEvents()
+        private void RefreshDisplayedEvents()
         {
             _displayed_events.Clear();
 
@@ -65,19 +72,19 @@ namespace Sharp.Tabs.Console
         private void OnNoteToggleClick(ChangeEvent<bool> evt)
         {
             show_notes = evt.newValue;
-            RecomputeDisplayedEvents();
+            _needs_refresh = true;
         }
 
         private void OnWarningToggleClick(ChangeEvent<bool> evt)
         {
             show_warnings = evt.newValue;
-            RecomputeDisplayedEvents();
+            _needs_refresh = true;
         }
 
         private void OnErrorToggleClick(ChangeEvent<bool> evt)
         {
             show_errors = evt.newValue;
-            RecomputeDisplayedEvents();
+            _needs_refresh = true;
         }
 
         /// <summary>
@@ -92,20 +99,26 @@ namespace Sharp.Tabs.Console
                 type = type
             });
 
-            if(type is LogType.Log)
+            // Remove the first (oldest) entry if we are already full up on entries //
+            if (_log_events.Count > MaxEntries)
+            {
+                _log_events.RemoveAt(0);
+            }
+
+            if (type is LogType.Log)
             {
                 note_count++;
             }
-            else if(type is LogType.Warning)
+            else if (type is LogType.Warning)
             {
                 warning_count++;
             }
-            else if(type is LogType.Error or LogType.Exception or LogType.Assert)
+            else if (type is LogType.Error or LogType.Exception or LogType.Assert)
             {
                 error_count++;
             }
 
-            RecomputeDisplayedEvents();
+            _needs_refresh = true;
         }
 
         /// <summary>
@@ -162,6 +175,19 @@ namespace Sharp.Tabs.Console
             // 2) We can perform this hookup in an InitializeOnLoad method, meaning we don't need to worry
             //    about script initialization order making us 'drop' logs.
             Application.logMessageReceived += LogMessageReceived;
+        }
+
+        private void Update()
+        {
+            // Refresh the displayed events list if needed //
+            // This is done here rather than on demand to prevent multiple logs happening in one frame from
+            // triggering multiple refreshes in that frame, since that wastes CPU time building UI that never
+            // gets shwon to the user.
+            if (_needs_refresh)
+            {
+                RefreshDisplayedEvents();
+                _needs_refresh = false;
+            }
         }
 
         protected override void OnDestroy()

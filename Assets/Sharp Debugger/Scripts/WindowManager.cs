@@ -8,11 +8,14 @@ namespace Sharp
 {
     /// <summary>
     /// The class responsible for orchestrating behaviour of windows.
+    /// Handles the 'toggle debugger' keybind.
     /// </summary>
     public class WindowManager : BaseSharpBehaviour
     {
         private SharpInputs _inputs;
         private BaseWindow[] _windows;
+        private bool _is_shown;
+        private CursorLockMode _cursor_mode_on_return;
 
         protected override void Awake()
         {
@@ -44,15 +47,28 @@ namespace Sharp
 
         private void TogglePerformed(InputAction.CallbackContext context)
         {
+            _is_shown = !_is_shown;
+
+            // Free up the mouse cursor when displaying the debugger windows //
+            if (_is_shown)
+            {
+                _cursor_mode_on_return = UnityEngine.Cursor.lockState;
+                UnityEngine.Cursor.lockState = CursorLockMode.None;
+            }
+            else
+            {
+                UnityEngine.Cursor.lockState = _cursor_mode_on_return;
+            }
+
+            // Iterate all declared windows and update their display mode //
             foreach (var window in _windows)
             {
                 var window_style = window.ui_document.rootVisualElement.style;
 
-                window_style.display = window_style.display.value switch
+                window_style.display = _is_shown switch
                 {
-                    DisplayStyle.Flex => DisplayStyle.None,
-                    DisplayStyle.None => DisplayStyle.Flex,
-                    _ => throw new InvalidOperationException()
+                    false => DisplayStyle.None,
+                    true => DisplayStyle.Flex,
                 };
             }
         }
