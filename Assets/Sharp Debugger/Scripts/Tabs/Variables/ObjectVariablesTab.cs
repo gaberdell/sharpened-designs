@@ -11,7 +11,7 @@ namespace Sharp.Tabs.Variables
     /// <summary>
     /// Tab to display all of the variables which a component defines.
     /// </summary>
-    public class ObjectVariablesTab : ObjectSpecificTab
+    internal class ObjectVariablesTab : ObjectSpecificTab
     {
         /// <summary>
         /// The list view that stores all variable entries.

@@ -31,6 +31,7 @@ TemplateContainer {
 .unity-label {
     color: var(--sharp-colors-default-text);
     width: auto;
+    overflow: hidden;
 }
 
 .unity-label:focus {
@@ -74,6 +75,10 @@ TemplateContainer {
 
 .unity-collection-view__item--alternative-background {
     background-color: rgb(34, 34, 34);
+}
+
+.unity-collection-view__item--selected {
+    background-color: rgb(48, 48, 48);
 }
 
 .sharp-window {
@@ -171,4 +176,131 @@ TemplateContainer {
 }
 
 .unity-vector3-field {
+}
+
+.unity-base-text-field__input {
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    background-color: rgb(42, 42, 42);
+    border-left-color: rgb(13, 13, 13);
+    border-right-color: rgb(13, 13, 13);
+    border-top-color: rgb(13, 13, 13);
+    border-bottom-color: rgb(13, 13, 13);
+    border-top-width: 0.5px;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0.5px;
+    color: rgb(221, 221, 221);
+    height: 20px;
+    padding-left: 1px;
+    padding-top: 1px;
+    padding-right: 1px;
+    padding-bottom: 1px;
+    justify-content: flex-start;
+    align-self: center;
+}
+
+.unity-popup-field__input {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    height: 20px;
+    background-color: rgb(42, 42, 42);
+    border-left-color: rgb(13, 13, 13);
+    border-right-color: rgb(13, 13, 13);
+    border-top-color: rgb(13, 13, 13);
+    border-bottom-color: rgb(13, 13, 13);
+    border-top-width: 0.5px;
+    border-left-width: 0.5px;
+    border-bottom-width: 0;
+    border-right-width: 0;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    color: rgb(221, 221, 221);
+    padding-top: 1px;
+    padding-right: 6px;
+    padding-bottom: 1px;
+    padding-left: 3px;
+}
+
+.unity-base-popup-field__arrow {
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    width: 6px;
+    height: 4px;
+}
+
+.unity-toggle__checkmark {
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    border-top-width: 0.5px;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0.5px;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    background-color: rgb(42, 42, 42);
+    border-left-color: rgb(13, 13, 13);
+    border-right-color: rgb(13, 13, 13);
+    border-top-color: rgb(13, 13, 13);
+    border-bottom-color: rgb(13, 13, 13);
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.unity-foldout__checkmark {
+    display: flex;
+    -unity-text-generator: standard;
+    background-color: rgba(255, 255, 255, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    width: 12px;
+    height: 12px;
+    min-width: 12px;
+    min-height: 12px;
+}
+
+.unity-button {
+    border-left-color: rgb(48, 48, 48);
+    border-right-color: rgb(48, 48, 48);
+    border-top-color: rgb(48, 48, 48);
+    border-bottom-color: rgb(48, 48, 48);
+    border-top-width: 0.5px;
+    border-left-width: 0.5px;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    background-color: rgb(88, 88, 88);
+    padding-top: 6px;
+    padding-bottom: 6px;
+    color: rgb(221, 221, 221);
+}
+
+.unity-button:hover {
+    background-color: rgb(101, 101, 101);
+}
+
+.unity-button:focus {
+    background-color: rgb(76, 88, 96);
+}
+
+.unity-collection-view__item:hover {
+    background-color: rgb(48, 48, 48);
+    color: rgb(48, 48, 48);
 }

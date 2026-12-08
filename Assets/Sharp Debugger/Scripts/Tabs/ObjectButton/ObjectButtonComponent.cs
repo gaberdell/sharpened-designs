@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 namespace Sharp.Tabs.ObjectButton 
 {
     [UxmlElement]
-    public partial class ObjectButtonComponent : VisualElement 
+    internal partial class ObjectButtonComponent : VisualElement 
     {
         public Label label;
         public Button button;

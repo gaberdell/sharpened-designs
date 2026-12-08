@@ -18,7 +18,7 @@ namespace Sharp.Core.UXML
     /// </para>
     /// </summary>
     [UxmlElement]
-    public partial class GenericValueVisualElement : VisualElement
+    internal partial class GenericValueVisualElement : VisualElement
     {
         /// <summary>
         /// Widget used to display a warning if a type cannot currently be
@@ -32,12 +32,11 @@ namespace Sharp.Core.UXML
         private readonly AbstractTypedElement[] _contained_typed_elements;
 
         public TypedElement typed_element { get; }
-        private Type _value_type;
 
         /// <summary>
         /// Property to get a nice name of the type expected.
         /// </summary>
-        private string _type_name => _value_type?.Name ?? "null";
+        private string _type_name => typed_element?._value_type?.Name ?? "null";
 
         /// <summary>
         /// Display text for the 'unsupported' label.
@@ -84,7 +83,6 @@ namespace Sharp.Core.UXML
                 expected_value_type = value.GetType();
             }
 
-            _value_type = expected_value_type;
             typed_element.TrySetValue(value, expected_value_type);
         }
 
@@ -92,9 +90,10 @@ namespace Sharp.Core.UXML
         /// The <see cref="AbstractTypedElement"/> subclass which underlies every <see cref="GenericValueVisualElement"/>.
         /// Also used when a nested typed element needs to refer to a value with unknown type.
         /// </summary>
-        public class TypedElement : AbstractTypedElement
+        internal class TypedElement : AbstractTypedElement
         {
             private AbstractTypedElement _active_element;
+            internal Type _value_type;
 
             public new GenericValueVisualElement visual_element => base.visual_element as GenericValueVisualElement;
 
@@ -116,6 +115,7 @@ namespace Sharp.Core.UXML
             {
                 // Find the first widget that supports the provided value type
                 _active_element = null;
+                _value_type = value_type;
 
                 foreach (var element in visual_element._contained_typed_elements)
                 {

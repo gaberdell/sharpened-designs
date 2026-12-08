@@ -10,7 +10,7 @@ namespace Sharp.Tabs.Console
     /// Implementation of the 'Console' tab. Uses a ListView element to
     /// manage rendering of console output, with each output rendered as a 'ConsoleEntryElement'.
     /// </summary>
-    public class ConsoleTab : AbstractTab
+    internal class ConsoleTab : AbstractTab
     {
         /// <summary>
         /// The maximum number of log entries to display before discarding old entries.

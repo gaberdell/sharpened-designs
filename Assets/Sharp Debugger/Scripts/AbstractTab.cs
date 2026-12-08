@@ -7,7 +7,7 @@ namespace Sharp
     /// <summary>
     /// The base class to be associated with all tabs.
     /// </summary>
-    public abstract class AbstractTab : BaseSharpBehaviour
+    internal abstract class AbstractTab : BaseSharpBehaviour
     {
         [Header("UXML References")]
         [SerializeField] private VisualTreeAsset _content_uxml;

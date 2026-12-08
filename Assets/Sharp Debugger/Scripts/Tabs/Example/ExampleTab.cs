@@ -9,7 +9,7 @@ namespace Sharp.Tabs.Example
     /// Example tab implementation.
     /// Use as a jumping off point if implementing a new tab.
     /// </summary>
-    public class ExampleTab : AbstractTab
+    internal class ExampleTab : AbstractTab
     {
         public int number;
         public Label number_label;

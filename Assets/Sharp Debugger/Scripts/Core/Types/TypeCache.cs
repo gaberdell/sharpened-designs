@@ -8,7 +8,7 @@ namespace Sharp.Core.Types
     /// <summary>
     /// A cache for TypeInfo objects from Type instances, used to reduce allocations per-frame.
     /// </summary>
-    public class TypeCache : AbstractCache<Type, TypeInfo>
+    internal class TypeCache : AbstractCache<Type, TypeInfo>
     {
         protected override TypeInfo ComputeCacheValue(Type type)
         {

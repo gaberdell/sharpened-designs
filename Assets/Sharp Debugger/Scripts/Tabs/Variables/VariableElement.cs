@@ -8,7 +8,7 @@ namespace Sharp.Tabs.Variables
     /// Widget to display the contents of a single variable declared by a component.
     /// </summary>
     [UxmlElement]
-    public partial class VariableElement : VisualElement
+    internal partial class VariableElement : VisualElement
     {
         /// <summary>
         /// The variable label. Will be bound to <see cref="entry"/>.GetVariableName()

@@ -6,7 +6,7 @@ namespace Sharp
     /// Entrypoint class for the sharp debugger which ensures that the debugger prefab is
     /// loaded, without requiring the user to place the prefab in their scenes.
     /// </summary>
-    public static class SharpEntryPoint
+    internal static class SharpEntryPoint
     {
         /// <summary>
         /// The function to spawn the debugger prefab.

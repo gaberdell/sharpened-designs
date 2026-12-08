@@ -10,7 +10,7 @@ namespace Sharp
     /// The class responsible for orchestrating behaviour of windows.
     /// Handles the 'toggle debugger' keybind.
     /// </summary>
-    public class WindowManager : BaseSharpBehaviour
+    internal class WindowManager : BaseSharpBehaviour
     {
         private SharpInputs _inputs;
         private BaseWindow[] _windows;

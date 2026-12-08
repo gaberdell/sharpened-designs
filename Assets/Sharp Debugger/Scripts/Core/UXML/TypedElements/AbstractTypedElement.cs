@@ -8,7 +8,7 @@ namespace Sharp.Core.UXML.TypedElements
     /// Base class for a UI element which represents some typed data which can be bound to.
     /// Composed together to form the generic value element widget.
     /// </summary>
-    public abstract class AbstractTypedElement
+    internal abstract class AbstractTypedElement
     {
         /// <summary>
         /// A sentinel object used to ensure that the 'last set value' is never equal to

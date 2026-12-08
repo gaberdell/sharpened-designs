@@ -7,7 +7,7 @@ namespace Sharp
     /// Implementation of the Simple Modifications Tab. Handles functions that can be applied to objects
     /// that are selected in the Hierarchy tab.
     /// </summary>
-    public class SimpleModificationsTab : ObjectSpecificTab
+    internal class SimpleModificationsTab : ObjectSpecificTab
     {
         private Toggle toggle_object;
         private Vector3Field transform_position;

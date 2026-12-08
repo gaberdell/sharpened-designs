@@ -2,6 +2,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Windows;
 
 namespace Sharp
 {
@@ -9,10 +10,11 @@ namespace Sharp
     /// Testing script for the movement and rotation aspects of the Free Camera.
     /// Can also set Speed and Sensitivity.
     /// </summary>
-    public class FreeCamera : MonoBehaviour
+    internal class FreeCamera : MonoBehaviour
     {   
         [SerializeField] private Camera main_camera;
         private Camera _freecamera;
+        private PlayerInput _inputs;
         private float _camera_pitch;
         private float _camera_yaw;
 
@@ -30,6 +32,7 @@ namespace Sharp
         private void Awake()
         {
             _freecamera = GetComponent<Camera>();
+            _inputs = GetComponent<PlayerInput>();
         }
 
         /// <summary>
@@ -50,6 +53,7 @@ namespace Sharp
             _freecamera.nearClipPlane = main_camera.nearClipPlane;
             _freecamera.farClipPlane = main_camera.farClipPlane;
             _freecamera.enabled = false;
+            _inputs.enabled = false;
 
             return true;
         }
@@ -83,11 +87,15 @@ namespace Sharp
             {
                 Cursor.visible = true;
                 Cursor.lockState = CursorLockMode.None;
+
+                _inputs.enabled = false;
             }
             else
             {
                 Cursor.visible = false;
-                Cursor.lockState = CursorLockMode.Locked; 
+                Cursor.lockState = CursorLockMode.Locked;
+
+                _inputs.enabled = true;
             }
         }
 
@@ -107,8 +115,6 @@ namespace Sharp
         public void SetFreeCameraEnabled(bool enabled)
         {
             _camera_enabled = enabled;
-            
-            Debug.Log("Freecamera " + _camera_enabled);
 
             if (_camera_enabled)
             {
@@ -116,6 +122,7 @@ namespace Sharp
                 Cursor.lockState = CursorLockMode.Locked;
 
                 _freecamera.enabled = true;
+                _inputs.enabled = true;
                 main_camera.enabled = false;
 
                 if (!_freecam_initialized)
@@ -133,6 +140,7 @@ namespace Sharp
                 Cursor.lockState = CursorLockMode.None;
 
                 _freecamera.enabled = false;
+                _inputs.enabled = false;
                 main_camera.enabled = true;
             }
         }

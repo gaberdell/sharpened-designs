@@ -9,7 +9,7 @@ namespace Sharp.Tabs.Checkpoint
     /// 
     /// Uses a ListView element to manage checkpoint objects.
     /// </summary>
-    public class CheckpointTab : AbstractTab
+    internal class CheckpointTab : AbstractTab
     {
         /// <summary>
         /// The list view for all the checkpoint rows

@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Sharp.Core.UXML.TypedElements
@@ -9,12 +11,17 @@ namespace Sharp.Core.UXML.TypedElements
     /// Typed element used to represent list-typed values.
     /// Wraps around a <see cref="ListView"/> of <see cref="GenericValueVisualElement"/>.
     /// </summary>
-    public class ListTypedElement : AbstractTypedElement
+    internal class ListTypedElement : AbstractTypedElement
     {
         /// <summary>
         /// Strongly typed wrapper around <see cref="AbstractTypedElement.visual_element"/>.
         /// </summary>
         public new ListView visual_element => base.visual_element as ListView;
+
+        /// <summary>
+        /// Cache of the element type that we have bound to.
+        /// </summary>
+        private Type _element_type;
 
         /// <summary>
         /// A hash of the contents of the value that was previously assigned into this typed element.
@@ -34,7 +41,7 @@ namespace Sharp.Core.UXML.TypedElements
 
                 var value = visual_element.itemsSource[index];
 
-                typed_element.TrySetValue(value);
+                typed_element.TrySetValue(value, _element_type);
             };
         }
 
@@ -75,8 +82,22 @@ namespace Sharp.Core.UXML.TypedElements
 
         protected override void UpdateType(Type value_type)
         {
-            // Nothing to do here; we only care about the concrete type once
-            // we get to binding an actual value.
+            // Get the element type of the list we are being bound to //
+            _element_type = typeof(object);
+            var interfaces = value_type.GetInterfaces();
+
+            foreach (var iface in interfaces)
+            {
+                if (iface.IsConstructedGenericType)
+                {
+                    var generic_type_def = iface.GetGenericTypeDefinition();
+                    if (generic_type_def == typeof(IList<>) || generic_type_def == typeof(IReadOnlyList<>))
+                    {
+                        var generic_args = iface.GetGenericArguments();
+                        _element_type = generic_args[0];
+                    }
+                }
+            }
         }
     }
 }

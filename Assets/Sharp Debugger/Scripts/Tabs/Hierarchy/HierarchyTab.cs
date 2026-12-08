@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace Sharp.Tabs.Hierarchy
 {
-    public class HierarchyTab : AbstractTab 
+    internal class HierarchyTab : AbstractTab 
     {
         private Label _tab_name_label;
         private TreeView _hierarchy_tree;

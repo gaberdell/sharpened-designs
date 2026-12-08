@@ -10,7 +10,7 @@ namespace Sharp.Tabs.Checkpoint
     /// Handles communication between individual checkpoint objects 
     /// and checkpoint tab ui.
     /// </summary>
-    public class CheckpointManager
+    internal class CheckpointManager
     {
         /// <summary>
         /// A list of all checkpoints in the scene.

@@ -7,7 +7,7 @@ namespace Sharp
     /// A manipulator for BaseWindow instances which allow them to be clicked, dragged, and dropped
     /// by the mouse cursor.
     /// </summary>
-    public class WindowDragManipulator : PointerManipulator
+    internal class WindowDragManipulator : PointerManipulator
     {
         private VisualElement _header;
         private bool _is_dragging;

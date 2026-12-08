@@ -11,7 +11,7 @@ using Sharp.Core.Types;
 
 namespace Sharp.Tabs.ObjectButton
 {
-    public class ObjectButtonTab : ObjectSpecificTab 
+    internal class ObjectButtonTab : ObjectSpecificTab 
     {
         private Label _selected_object_label;
         private VisualElement _scroll_view_content;

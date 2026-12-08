@@ -9,7 +9,7 @@ namespace Sharp.Core.UXML.TypedElements
     /// Typed element used to represent enum-typed values.
     /// Wraps around a <see cref="DropdownField"/>.
     /// </summary>
-    public class EnumTypedElement : AbstractTypedElement
+    internal class EnumTypedElement : AbstractTypedElement
     {
         /// <summary>
         /// The index in <see cref="_enum_options"/> where the 'Unknown'

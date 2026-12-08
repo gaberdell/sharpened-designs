@@ -8,7 +8,7 @@ namespace Sharp.Tabs.Console
     /// which must be set from the inspector.
     /// </summary>
     [CreateAssetMenu(menuName = "Sharp Debugger/Console Entry Settings")]
-    public class ConsoleEntrySettings : ScriptableObject
+    internal class ConsoleEntrySettings : ScriptableObject
     {
         [Header("Settings")]
         [SerializeField] private Texture _icon_note;

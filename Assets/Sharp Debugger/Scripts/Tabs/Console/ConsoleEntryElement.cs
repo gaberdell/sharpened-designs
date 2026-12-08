@@ -8,7 +8,7 @@ namespace Sharp.Tabs.Console
     /// in the console view. Structure is elemented by 'UI Toolkit/Tabs/Console/Resources/ConsoleEntry.uxml'.
     /// </summary>
     [UxmlElement]
-    public partial class ConsoleEntryElement : VisualElement
+    internal partial class ConsoleEntryElement : VisualElement
     {
         public Label message;
         public Label backtrace;

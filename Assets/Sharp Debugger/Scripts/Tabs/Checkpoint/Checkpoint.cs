@@ -21,8 +21,6 @@ namespace Sharp.Tabs.Checkpoint
         /// </summary>
         [SerializeField, TextArea] private string _description = "The test checkpoint";
 
-        public List<int> XKJASD = new() { 1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 12, 2, 36, 5, 5 };
-
         /// <summary>
         /// Returns the checkpoint name
         /// </summary>

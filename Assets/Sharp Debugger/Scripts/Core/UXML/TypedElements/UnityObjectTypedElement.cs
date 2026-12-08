@@ -11,7 +11,7 @@ namespace Sharp.Core.UXML.TypedElements
     /// Wraps around a custom visual element hierarchy, defined to contain a <see cref="TextField"/>
     /// labeled 'UObject-Name'.
     /// </summary>
-    public class UnityObjectTypedElement : AbstractTypedElement
+    internal class UnityObjectTypedElement : AbstractTypedElement
     {
         /// <summary>
         /// The text field which will display the object name.

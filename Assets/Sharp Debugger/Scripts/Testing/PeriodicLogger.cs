@@ -8,7 +8,7 @@ namespace Sharp.Testing
     /// Simple testing script which logs repeatedly.
     /// Useful for testing the 'Console' window.
     /// </summary>
-    public class PeriodicLogger : BaseSharpBehaviour
+    internal class PeriodicLogger : BaseSharpBehaviour
     {
         protected override void Awake()
         {

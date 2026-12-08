@@ -8,7 +8,7 @@ namespace Sharp.Tabs.FreeCamTab
     /// Implementation of the Freecamera Tab. Connects to the Freecamera script in order to manage
     /// the current camera speed, sensitivity as well as toggle its state.
     /// </summary>
-    public class FreeCamTab : AbstractTab
+    internal class FreeCamTab : AbstractTab
     {
         [SerializeField] private Sharp.FreeCamera _freecamera;
 

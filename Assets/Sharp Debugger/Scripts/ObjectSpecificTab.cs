@@ -8,7 +8,7 @@ namespace Sharp
     /// Provides a property to read the currently selected object from the hierarchy,
     /// as well as a callback for when the selection changes.
     /// </summary>
-    public abstract class ObjectSpecificTab : AbstractTab
+    internal abstract class ObjectSpecificTab : AbstractTab
     {
         /// <summary>
         /// Private reference to the hierarchy tab so we can read its current selection

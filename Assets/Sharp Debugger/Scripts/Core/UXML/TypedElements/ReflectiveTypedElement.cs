@@ -8,7 +8,7 @@ namespace Sharp.Core.UXML.TypedElements
     /// Typed element used to represent any value types that are natively supported by UXML.
     /// Wraps around any <see cref="VisualElement"/> with a settable property that controls its displayed value.
     /// </summary>
-    public class ReflectiveTypedElement : AbstractTypedElement
+    internal class ReflectiveTypedElement : AbstractTypedElement
     {
         /// <summary>
         /// Reflective reference to the 'value' property of the underlying visual element.

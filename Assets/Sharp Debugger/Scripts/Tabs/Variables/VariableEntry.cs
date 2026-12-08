@@ -8,7 +8,7 @@ namespace Sharp.Tabs.Variables
     /// Wraps both the target object a variable belongs to, as well as the member info that 
     /// defines it.
     /// </summary>
-    public struct VariableEntry
+    internal struct VariableEntry
     {
         /// <summary>
         /// The target object this variable belongs to.

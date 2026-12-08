@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 85067596}
   - component: {fileID: 85067595}
+  - component: {fileID: 85067597}
   m_Layer: 0
   m_Name: Button Haver
   m_TagString: Untagged
@@ -148,6 +149,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59a3f0013ef86fa43b784937898b59a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sharp.Testing.UsesSharpButtonTab
+  k:
+  - {x: 0, y: 0, z: 0, w: 0}
+  - {x: 0, y: 0, z: 0, w: 0}
+  - {x: 0, y: 0, z: 0, w: 0}
+  - {x: 0, y: 0, z: 0, w: 0}
 --- !u!4 &85067596
 Transform:
   m_ObjectHideFlags: 0
@@ -163,6 +169,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &85067597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85067594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 618b0e3f6c65dd247a4a016150006c57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.FreeCamera
+  m_LookSpeedController: 120
+  m_LookSpeedMouse: 4
+  m_MoveSpeed: 10
+  m_MoveSpeedIncrement: 2.5
+  m_Turbo: 10
 --- !u!1 &720911712
 GameObject:
   m_ObjectHideFlags: 0
@@ -572,7 +595,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sharp.Checkpoint
   _label: Checkpoint 1
   _description: The test checkpoint
-  XKJASD: 010000000200000003000000040000000500000006000000070000000700000008000000090000000c00000002000000240000000500000005000000
 --- !u!4 &1163473663
 Transform:
   m_ObjectHideFlags: 0
@@ -619,7 +641,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sharp.Checkpoint
   _label: Checkpoint 2
   _description: The test checkpoint pt 2 eletric boogaloo
-  XKJASD: 010000000200000003000000040000000500000006000000070000000700000008000000090000000c00000002000000240000000500000005000000
 --- !u!4 &1457176849
 Transform:
   m_ObjectHideFlags: 0

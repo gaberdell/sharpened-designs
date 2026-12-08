@@ -8,7 +8,7 @@ namespace Sharp.Core
     /// </summary>
     /// <typeparam name="K">The type of the key.</typeparam>
     /// <typeparam name="V">The type of the value.</typeparam>
-    public abstract class AbstractCache<K, V>
+    internal abstract class AbstractCache<K, V>
     {
         private readonly Dictionary<K, V> _values = new();
 

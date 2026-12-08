@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 namespace Sharp.Tabs.Hierarchy 
 {
     [UxmlElement]
-    public partial class HierarchyComponent : VisualElement 
+    internal partial class HierarchyComponent : VisualElement 
     {
         public Label label;
 
