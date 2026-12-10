@@ -73,8 +73,8 @@ mono_crash.*
 # Builds
 *.apk
 *.aab
-*.unitypackage
-*.unitypackage.meta
+# *.unitypackage; we actually DO want these on our github for ease of use!
+# *.unitypackage.meta
 *.app
 
 # Crashlytics generated file
