@@ -14,12 +14,12 @@ namespace Sharp.Tabs.Checkpoint
         /// The name for the checkpoint that 
         /// the user wants to see in UI tab
         /// </summary>
-        [SerializeField] private string _label = "Checkpoint 1";
+        [SerializeField] private string _label = "New Checkpoint";
         /// <summary>
         /// The description for the checkpoint that 
         /// the user wants to see in UI tab
         /// </summary>
-        [SerializeField, TextArea] private string _description = "The test checkpoint";
+        [SerializeField, TextArea] private string _description = "I am a checkpoint";
 
         /// <summary>
         /// Returns the checkpoint name

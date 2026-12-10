@@ -59,7 +59,7 @@ namespace Sharp.Core.UXML.TypedElements
             {
                 foreach (var item in value_list)
                 {
-                    new_sequence_hash = HashCode.Combine(new_sequence_hash, item.GetHashCode());
+                    new_sequence_hash = HashCode.Combine(new_sequence_hash, item?.GetHashCode());
                 }
             }
 
